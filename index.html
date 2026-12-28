@@ -10,13 +10,13 @@
 <style>
 :root{
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
-  --bg:#f3f7f8;--surface:#fff;--ink:#13272d;--muted:#5a6d73;--line:#d3dfe2;--accent:#0a5c75;--accent-ink:#fff;
+  --bg:#f5f5fb;--surface:#fff;--ink:#1a1a33;--muted:#5d5d7a;--line:#dcdcec;--accent:#3f3d9e;--accent-ink:#fff;
   --ok-bg:#e0f3e6;--ok:#17703a;--hi-bg:#fde4e2;--hi:#b3261e;--lo-bg:#fdecd0;--lo:#955100;--no-bg:#e7ecee;--no:#4d5d62;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0e1a1e;--surface:#152429;--ink:#e6f0f2;--muted:#9bb1b7;--line:#2b4047;--accent:#5cc0de;--accent-ink:#06222b;
+  --bg:#101024;--surface:#191933;--ink:#ececf8;--muted:#a6a8c8;--line:#34345a;--accent:#a5a8ff;--accent-ink:#14143a;
   --ok-bg:#12331f;--ok:#6fd592;--hi-bg:#3d1916;--hi:#ff9b92;--lo-bg:#38280d;--lo:#ffc36b;--no-bg:#243439;--no:#b4c6cb;color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0e1a1e;--surface:#152429;--ink:#e6f0f2;--muted:#9bb1b7;--line:#2b4047;--accent:#5cc0de;--accent-ink:#06222b;
+  --bg:#101024;--surface:#191933;--ink:#ececf8;--muted:#a6a8c8;--line:#34345a;--accent:#a5a8ff;--accent-ink:#14143a;
   --ok-bg:#12331f;--ok:#6fd592;--hi-bg:#3d1916;--hi:#ff9b92;--lo-bg:#38280d;--lo:#ffc36b;--no-bg:#243439;--no:#b4c6cb;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
@@ -72,9 +72,12 @@ footer{margin-top:24px;font-size:.85rem;color:var(--muted)}
 .hero h1{color:inherit}.hero p{margin:0}
 .hero .eyebrow{font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
 .hero .uni{font-weight:600;margin-top:4px}.hero .sub{color:inherit;opacity:.9;margin-top:6px}
-.crest{flex:none;width:76px;height:76px;border-radius:50%;background:var(--surface);color:var(--accent);display:grid;place-items:center;font-family:Newsreader,Georgia,serif;font-weight:600;font-size:1.15rem;overflow:hidden}
-.crest img{width:100%;height:100%;object-fit:contain}
 @media (max-width:560px){.hero{flex-direction:column;align-items:flex-start}}
+.hero{align-items:flex-start;justify-content:space-between}
+.eyebrow{margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{border:1px solid currentColor;border-radius:999px;padding:2px 12px;font-size:.82rem}
+.theme{background:transparent;color:inherit;border:1px solid currentColor;white-space:nowrap}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-top:12px;font-weight:600}
 .bar[hidden]{display:none}.bar button{padding:5px 12px}
 .plain{font-size:1.05rem;font-weight:600;margin:14px 0 4px}
@@ -92,12 +95,14 @@ footer{margin-top:24px;font-size:.85rem;color:var(--muted)}
 <body>
 <main>
   <header class="hero">
-    <div class="crest" role="img" aria-label="FUTA logo placeholder">FUTA</div>
     <div>
+      <p class="eyebrow">NIS 554:2015 &nbsp;·&nbsp; WHO Guidelines</p>
       <h1>CVE 505 G1: Water Quality Analysis</h1>
       <p class="uni">Federal University of Technology, Akure</p>
-      <p class="sub">Compare laboratory results with NAFDAC (NIS 554) and WHO drinking water limits, with treatment recommendations.</p>
+      <p class="sub">An engineering tool that tests laboratory results against the Nigerian Standard for Drinking Water Quality (NAFDAC / NIS 554) and WHO guideline values, flags every deviation, and recommends treatment.</p>
+      <div class="chips"><span>2 standards compared</span><span>5 core parameters</span><span>80+ optional parameters</span><span>Treatment recommendations</span></div>
     </div>
+    <button id="themeBtn" class="theme noprint" aria-label="Toggle dark mode">🌙 Dark mode</button>
   </header>
   <details class="how noprint" open>
     <summary>How to use this tool</summary>
@@ -111,7 +116,7 @@ footer{margin-top:24px;font-size:.85rem;color:var(--muted)}
   <div id="bar" class="bar noprint" hidden></div>
 
   <section class="noprint">
-    <h2>1. Sample details</h2>
+    <h2>1. Sample information</h2>
     <div class="meta">
       <div><label for="m_name">Sample name / ID</label><input class="wide" id="m_name" placeholder="e.g. Borehole A"></div>
       <div><label for="m_src">Source</label><input class="wide" id="m_src" placeholder="e.g. Borehole, well, tap"></div>
@@ -121,7 +126,7 @@ footer{margin-top:24px;font-size:.85rem;color:var(--muted)}
   </section>
 
   <section>
-    <h2>2. Parameters, values and limits</h2>
+    <h2>2. Test results and permissible limits</h2>
     <div id="errs"></div>
     <div class="scroll">
     <table>
@@ -152,18 +157,22 @@ footer{margin-top:24px;font-size:.85rem;color:var(--muted)}
   <div id="printMeta"></div>
 
   <section>
-    <h2>3. Summary</h2>
+    <h2>3. Compliance summary</h2>
     <div id="summary"><p class="empty">Enter values and select Analyze sample, or load the sample data.</p></div>
   </section>
 
   <section>
-    <h2 id="details">4. Parameter results</h2>
+    <h2 id="details">4. Parameter-by-parameter assessment</h2>
     <div id="results"><p class="empty">Results appear here after analysis.</p></div>
   </section>
 
   <div class="btns noprint"><button id="printBtn">Print / Export report</button></div>
   <div class="hint" id="printHint">To save the report as a PDF, press Ctrl+P (Cmd+P on Mac) and choose Save as PDF. If the page is embedded and nothing opens, use the host's Export → PDF option or open this file in its own browser tab.</div>
 
+  <section>
+    <h2>5. Method</h2>
+    <p>Each measured value is compared with the minimum and maximum permissible limit of each standard. A value below the minimum is classed Below Range, a value above the maximum is Above Range, and anything in between is Within Range. A standard is passed when none of its limited parameters is above or below range. Treatment recommendations are indicative and should be confirmed by a qualified engineer before use.</p>
+  </section>
   <footer>Sources: Nigerian Standard for Drinking Water Quality, NIS 554:2015 (Standards Organisation of Nigeria), Tables 1 to 6; WHO Guidelines for Drinking-water Quality. NIS 554 covers drinking water other than packaged and mineral water, which follow NIS 306 and NIS 345 under NAFDAC. Some WHO values are aesthetic guide levels, not health-based limits; verify WHO values against the WHO document.</footer>
 </main>
 
@@ -430,6 +439,16 @@ $("printBtn").onclick=()=>{ analyze(); $("printHint").style.display="block"; };
 /* ============================================================
    START
    ============================================================ */
+/* Dark mode toggle */
+function applyTheme(m){ document.documentElement.setAttribute("data-theme",m); $("themeBtn").textContent = m==="dark" ? "☀️ Light mode" : "🌙 Dark mode"; }
+(function(){
+  let m; try{ m=localStorage.getItem("wqa_theme"); }catch(e){}
+  if(!m) m = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  applyTheme(m);
+  $("themeBtn").onclick=()=>{ const n=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark"; applyTheme(n); try{localStorage.setItem("wqa_theme",n);}catch(e){} };
+  let before; addEventListener("beforeprint",()=>{ before=document.documentElement.getAttribute("data-theme"); document.documentElement.setAttribute("data-theme","light"); });
+  addEventListener("afterprint",()=>document.documentElement.setAttribute("data-theme",before||"light"));
+})();
 resetLimits();
 const restored=restore();
 if(!$("m_date").value) $("m_date").value=new Date().toISOString().slice(0,10);

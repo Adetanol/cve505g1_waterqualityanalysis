@@ -2,7 +2,7 @@
 
 A single-page web application that compares water test results with **NAFDAC (NIS 554:2015)** and **WHO** drinking water limits. It was built for the CVE 505 practical, Group 1, Federal University of Technology, Akure.
 
-**Live app:** https://YOUR-USERNAME.github.io/YOUR-REPOSITORY-NAME/
+**Live app:** https://adetanol.github.io/cve505g1_waterqualityanalysis/
 
 ## What it does
 - Takes sample values for five core parameters: pH, Turbidity, Total Dissolved Solids, Total Hardness and Iron.
